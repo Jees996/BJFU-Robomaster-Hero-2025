@@ -15,7 +15,10 @@
 
 void Comm_Task(void const * argument) {
     forever {
-        Protocol_SendProtocolData();
+      // Protocol_SendProtocolData();
+
+      GimbalPitch_Output();
+
       osDelay(1);
     }
 }

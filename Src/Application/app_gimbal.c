@@ -31,9 +31,9 @@ void Gimbal_Task(void const * argument) {
 			  		
         GimbalPitch_Control();
 			  GimbalYaw_Control();
-				Shooter_FeederControl();
+				// Shooter_FeederControl();
 						
-        GimbalPitch_Output();
+        // GimbalPitch_Output();
       osDelay(2);
     }
 }

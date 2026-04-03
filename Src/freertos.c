@@ -56,7 +56,6 @@ osThreadId Remote_TaskHandHandle;
 osThreadId Gimbal_TaskHandHandle;
 osThreadId Referee_TaskHaHandle;
 osThreadId Chassis_TaskHanHandle;
-
 osTimerId SoftTimerHandle;
 
 /* Private function prototypes -----------------------------------------------*/
@@ -73,7 +72,6 @@ void Remote_Task(void const * argument);
 void Gimbal_Task(void const * argument);
 void Referee_Task(void const * argument);
 void Chassis_Task(void const * argument);
-
 void SoftTimerCallback(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
@@ -143,8 +141,8 @@ void MX_FREERTOS_Init(void) {
 
   /* Create the thread(s) */
   /* definition and creation of Init_TaskHandle */
-//  osThreadDef(Init_TaskHandle, Init_Task, osPriorityRealtime, 0, 128);
-//  Init_TaskHandleHandle = osThreadCreate(osThread(Init_TaskHandle), NULL);
+  osThreadDef(Init_TaskHandle, Init_Task, osPriorityRealtime, 0, 128);
+  Init_TaskHandleHandle = osThreadCreate(osThread(Init_TaskHandle), NULL);
 
   /* definition and creation of Comm_TaskHandle */
   osThreadDef(Comm_TaskHandle, Comm_Task, osPriorityRealtime, 0, 128);
@@ -155,8 +153,8 @@ void MX_FREERTOS_Init(void) {
   Ins_TaskHandlerHandle = osThreadCreate(osThread(Ins_TaskHandler), NULL);
 
   /* definition and creation of WatchDog_TaskHa */
-//  osThreadDef(WatchDog_TaskHa, WatchDog_Task, osPriorityHigh, 0, 128);
-//  WatchDog_TaskHaHandle = osThreadCreate(osThread(WatchDog_TaskHa), NULL);
+  osThreadDef(WatchDog_TaskHa, WatchDog_Task, osPriorityHigh, 0, 128);
+  WatchDog_TaskHaHandle = osThreadCreate(osThread(WatchDog_TaskHa), NULL);
 
   /* definition and creation of Shoot_TaskHandl */
   osThreadDef(Shoot_TaskHandl, Shoot_Task, osPriorityRealtime, 0, 128);
@@ -171,16 +169,16 @@ void MX_FREERTOS_Init(void) {
   Gimbal_TaskHandHandle = osThreadCreate(osThread(Gimbal_TaskHand), NULL);
 
   /* definition and creation of Referee_TaskHa */
-//  osThreadDef(Referee_TaskHa, Referee_Task, osPriorityRealtime, 0, 128);
-//  Referee_TaskHaHandle = osThreadCreate(osThread(Referee_TaskHa), NULL);
+  osThreadDef(Referee_TaskHa, Referee_Task, osPriorityRealtime, 0, 128);
+  Referee_TaskHaHandle = osThreadCreate(osThread(Referee_TaskHa), NULL);
 
   /* definition and creation of Chassis_TaskHan */
   osThreadDef(Chassis_TaskHan, Chassis_Task, osPriorityRealtime, 0, 128);
   Chassis_TaskHanHandle = osThreadCreate(osThread(Chassis_TaskHan), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
-  osThreadDef(powerlimitTask, PowerlimitTask, osPriorityRealtime, 0, 128);
-  PowerlimitTaskHandle = osThreadCreate(osThread(powerlimitTask), NULL);
+//  osThreadDef(powerlimitTask, PowerlimitTask, osPriorityRealtime, 0, 128);
+//  PowerlimitTaskHandle = osThreadCreate(osThread(powerlimitTask), NULL);
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
 
